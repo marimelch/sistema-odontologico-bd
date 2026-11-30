@@ -1,3 +1,7 @@
 # IDEs
 *.swp
 *.swo
+
+# Configuração local da API
+node_modules/
+.env
