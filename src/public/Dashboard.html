@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="icon" href="assets/images/logo-simbolo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles/brand.css">
+  <style>
+    @import url('./assets/styles/prontuario.css'); /* reutilizando seu CSS */
+
+    :root {
+      --primary: #A366AC;
+      --primary-dark: #632B5F;
+      --accent: #4CA2A3;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s;
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-color: var(--accent);
+    }
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .chart-container {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .recent-patient {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .recent-patient:hover {
+      background: var(--surface-2);
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-watermark"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand brand-logo">
+        <img class="brand-mark" src="assets/images/logo-simbolo.png" alt="Centro Odontológico Claudia Alvarenga">
+        <span class="brand-text">
+          <span class="brand-line1">Centro Odontológico</span>
+          <span class="brand-line2">Claudia Alvarenga</span>
+        </span>
+      </div>
+      <button class="sb-toggle" onclick="toggleSidebar()" title="Recolher">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="sb-nav">
+      <a class="nav-item active" href="Dashboard.html" title="Dashboard">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" href="Marcacao.html" title="Agendar Consulta">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <span class="nav-label">Agendar Consulta</span>
+      </a>
+      <a class="nav-item" href="prontuario.html" title="Prontuários">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
+        <span class="nav-label">Prontuários</span>
+      </a>
+      <a class="nav-item " href="Historico.html" title="Histórico">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></span>
+        <span class="nav-label">Histórico</span>
+      </a>
+    </nav>
+    <div class="sb-bottom">
+      <a class="nav-item" href="login.html" title="Sair">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        <span class="nav-label">Sair</span>
+      </a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-actions"></div>
+    </div>
+
+    <div class="content">
+      <!-- Saudação -->
+      <div id="greeting-section" style="margin-bottom: 22px;">
+        <div id="greeting-text" style="
+          font-size: 24px;
+          font-weight: 800;
+          color: var(--primary-dark, #662D6F);
+          letter-spacing: -0.4px;
+          line-height: 1.2;
+        "></div>
+        <div id="greeting-sub" style="
+          font-size: 13px;
+          color: var(--text-muted);
+          font-weight: 500;
+          margin-top: 4px;
+        "></div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 28px;" id="kpi-container">
+        <!-- Preenchido via JavaScript -->
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+
+        <div class="chart-container">
+          <h3 style="margin-bottom:16px;">Próximas Consultas</h3>
+          <div id="next-appointments">
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Pacientes Recentes -->
+      <div style="margin-top:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3>Pacientes Recentes</h3>
+          <a href="prontuario.html" style="color:var(--primary); font-weight:600;">Ver todos →</a>
+        </div>
+        <div id="recent-patients" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px;">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <footer class="brand-footer">© 2026 Centro Odontológico Claudia Alvarenga. Todos os direitos reservados.</footer>
+    </div>
+  </main>
+
+  <!-- Scripts do Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="assets/scripts/firebase-config.js"></script>
+  <script src="assets/scripts/helpers.js"></script>
+
+  <script>
+    // Função que busca os agendamentos reais no Firestore
+    async function renderNextAppointments() {
+      const container = document.getElementById('next-appointments');
+      container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Carregando próximas consultas...</p>';
+
+      const todayStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
+      try {
+        // Buscamos os agendamentos a partir de hoje
+        const snap = await db.collection('agendamentos')
+          .where('data', '>=', todayStr)
+          .orderBy('data')
+          .orderBy('hora')
+          .get();
+
+        const activeAppts = [];
+        snap.forEach(doc => {
+          const appt = doc.data();
+          if (appt.status !== 'Cancelada') {
+            activeAppts.push(appt);
+          }
+        });
+
+        if (activeAppts.length === 0) {
+          container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Nenhuma consulta agendada.</p>';
+          return;
+        }
+
+        const nextFive = activeAppts.slice(0, 5);
+        let html = '';
+        nextFive.forEach(appt => {
+          let dateLabel = 'Hoje';
+          if (appt.data !== todayStr) {
+            const [y, m, d] = appt.data.split('-');
+            dateLabel = `${d}/${m}`;
+          }
+
+          let prontLink = '';
+          if (appt.prontId) {
+            prontLink = `href="prontuario.html?id=${encodeURIComponent(appt.prontId)}"`;
+          }
+
+          html += `
+            <a ${prontLink} class="entry-card" style="display:block; text-decoration:none; color:inherit; margin-bottom:12px; padding: 12px; border-radius: 8px; background: var(--surface-2, #f9f9f9); border: 1px solid var(--border); transition: all 0.2s;">
+              <div class="entry-top" style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-weight:700; color:var(--primary-dark);">${appt.hora}</span>
+                <span class="entry-date" style="font-size:12px; color:var(--accent); font-weight:600;">${dateLabel}</span>
+              </div>
+              <strong>${esc(appt.nome)}</strong><br>
+              <small style="color:var(--text-muted);">${esc(appt.tipo || 'Consulta')} ${appt.obs ? '• ' + esc(appt.obs) : ''}</small>
+            </a>
+          `;
+        });
+
+        container.innerHTML = html;
+
+      } catch (error) {
+        console.error("Erro ao buscar agendamentos do Dashboard:", error);
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Erro ao carregar consultas.</p>';
+      }
+    }
+
+    // Renderiza a lista de pacientes recentes buscando do Firebase
+    async function renderRecentPatients() {
+      const container = document.getElementById('recent-patients');
+      container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Carregando pacientes recentes...</p>';
+
+      try {
+        const snap = await db.collection(COL_PRONT).get();
+        const patients = [];
+        
+        snap.forEach(doc => {
+          patients.push({ id: doc.id, ...doc.data() });
+        });
+
+        // Ordenar por createdAt decrescente
+        patients.sort((a, b) => {
+          const dateA = a.createdAt ? new Date(a.createdAt) : new Date(0);
+          const dateB = b.createdAt ? new Date(b.createdAt) : new Date(0);
+          return dateB - dateA;
+        });
+
+        const recent = patients.slice(0, 4);
+
+        if (recent.length === 0) {
+          container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Nenhum paciente cadastrado.</p>';
+          return;
+        }
+
+        let html = '';
+        recent.forEach(p => {
+          const age = p.ident?.dataNasc ? calcAge(p.ident.dataNasc) + ' anos' : '—';
+          
+          let lastConsult = '—';
+          if (p.evol && p.evol.length > 0) {
+            const sortedEvol = [...p.evol].sort((a, b) => b.data.localeCompare(a.data));
+            const [y, m, d] = sortedEvol[0].data.split('-');
+            lastConsult = `${d}/${m}/${y}`;
+          }
+
+          let status = 'Sem tratamento';
+          if (p.evol && p.evol.length > 0) {
+            const sorted = [...p.evol].sort((a,b) => b.data.localeCompare(a.data));
+            status = sorted[0].proc || 'Consulta';
+          } else if (p.plano && p.plano.length > 0) {
+            status = p.plano[0].proc || 'Planejado';
+          }
+
+          html += `
+            <a href="prontuario.html?id=${encodeURIComponent(p.id)}" class="recent-patient" style="background: var(--surface); border: 1px solid var(--border); text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 10px; transition: all 0.2s;">
+              <div>
+                <strong>${esc(p.ident?.nome)}</strong><br>
+                <small style="color:var(--text-muted); font-size:12px;">${age} • Úl. consulta: ${lastConsult}</small><br>
+                <span style="font-size:11px; font-weight:600; color:var(--primary);">${esc(status)}</span>
+              </div>
+            </a>
+          `;
+        });
+        container.innerHTML = html;
+
+      } catch (error) {
+        console.error("Erro ao buscar pacientes recentes:", error);
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Erro ao carregar pacientes recentes.</p>';
+      }
+    }
+
+    // Função para calcular os KPIs em tempo real
+    async function calculateKPIs() {
+      let totalPatients = 0;
+      let consultationsToday = 0;
+      let futureAppointments = 0;
+      let completedThisMonth = 0;
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      const currentYearMonth = todayStr.substring(0, 7); // YYYY-MM
+
+      try {
+        // 1. Obter total de pacientes
+        const prontSnap = await db.collection(COL_PRONT).get();
+        totalPatients = prontSnap.size;
+
+        // Procedimentos concluídos este mês (baseado nas evoluções)
+        prontSnap.forEach(doc => {
+          const patient = doc.data();
+          if (patient.evol && Array.isArray(patient.evol)) {
+            patient.evol.forEach(ev => {
+              if (ev.data && ev.data.startsWith(currentYearMonth)) {
+                completedThisMonth++;
+              }
+            });
+          }
+        });
+
+        // 2. Consultas de hoje e consultas futuras (agendamentos a serem feitos)
+        const agendaSnap = await db.collection('agendamentos')
+          .where('data', '>=', todayStr)
+          .get();
+        
+        agendaSnap.forEach(doc => {
+          const appt = doc.data();
+          if (appt.status !== 'Cancelada') {
+            if (appt.data === todayStr) {
+              consultationsToday++;
+            } else {
+              futureAppointments++;
+            }
+          }
+        });
+
+      } catch (error) {
+        console.error("Erro ao calcular KPIs:", error);
+      }
+
+      const container = document.getElementById('kpi-container');
+      container.innerHTML = `
+        <div class="kpi-card">
+          <div style="color:#4CA2A3; font-size:22px; display:flex; align-items:center; margin-bottom:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="kpi-value">${totalPatients}</div>
+          <div class="kpi-label">Pacientes Ativos</div>
+        </div>
+        <div class="kpi-card">
+          <div style="color:#A366AC; font-size:22px; display:flex; align-items:center; margin-bottom:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div class="kpi-value">${consultationsToday}</div>
+          <div class="kpi-label">Consultas Hoje</div>
+        </div>
+        <div class="kpi-card">
+          <div style="color:#632B5F; font-size:22px; display:flex; align-items:center; margin-bottom:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <line x1="8" y1="15" x2="16" y2="15"></line>
+            </svg>
+          </div>
+          <div class="kpi-value">${futureAppointments}</div>
+          <div class="kpi-label">Consultas Agendadas</div>
+        </div>
+        <div class="kpi-card">
+          <div style="color:#1F8A5B; font-size:22px; display:flex; align-items:center; margin-bottom:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-value">${completedThisMonth}</div>
+          <div class="kpi-label">Concluídos este mês</div>
+        </div>
+      `;
+    }
+
+    // Ícones SVG para a saudação
+    const GREETING_ICONS = {
+      dia: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4CA2A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>`,
+      tarde: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A366AC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 18a5 5 0 0 0-10 0"/>
+        <line x1="12" y1="2" x2="12" y2="9"/>
+        <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/>
+        <line x1="1" y1="18" x2="3" y2="18"/>
+        <line x1="21" y1="18" x2="23" y2="18"/>
+        <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/>
+      </svg>`,
+      noite: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#632B5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>`
+    };
+
+    // Saudação dinâmica com base no horário e usuário logado
+    function renderGreeting() {
+      const hour = new Date().getHours();
+      let saudacao, iconKey;
+      if (hour >= 5 && hour < 12) {
+        saudacao = 'Bom dia'; iconKey = 'dia';
+      } else if (hour >= 12 && hour < 18) {
+        saudacao = 'Boa tarde'; iconKey = 'tarde';
+      } else {
+        saudacao = 'Boa noite'; iconKey = 'noite';
+      }
+
+      // Pega o nome do usuário logado do localStorage
+      const rawName = localStorage.getItem('userName') || localStorage.getItem('usuarioLogado') || 'Doutor(a)';
+      const firstName = rawName.trim().split(/[\s_]+/)[0];
+      const displayName = firstName.charAt(0).toUpperCase() + firstName.slice(1).toLowerCase();
+
+      const greetingEl = document.getElementById('greeting-text');
+      const subEl = document.getElementById('greeting-sub');
+
+      if (greetingEl) {
+        greetingEl.innerHTML = `
+          <span style="display:inline-flex; align-items:center; gap:10px; vertical-align:middle;">
+            ${GREETING_ICONS[iconKey]}
+            <span>${saudacao}, ${displayName}!</span>
+          </span>`;
+      }
+      if (subEl) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        subEl.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      }
+    }
+
+    // Evento de inicialização única e assíncrona
+    window.onload = async function () {
+      if (typeof seedTest === "function") seedTest();
+
+      renderGreeting();
+      await calculateKPIs();          
+      await renderRecentPatients();
+      await renderNextAppointments(); 
+    };
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('closed');
+    }
+  </script>
+</body>
+</html>

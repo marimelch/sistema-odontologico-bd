@@ -1,0 +1,95 @@
+    /* Começo css base */
+    body {
+        margin: 0;
+        font-family: Arial;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background-color: #f5f6f8;
+        color: #333;
+    }
+
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background-color: #ffffff; 
+        border-right: 1px solid #e0e0e0;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar li {
+        
+        padding-bottom: 3px;
+        list-style: none;
+        padding: 8px;
+        margin-bottom: 5px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #333;
+        
+    
+        
+    }
+    .sidebar li:hover {
+        background-color: #f0f0f0;
+    }
+    li a{
+        text-decoration: none;
+        color: #333;
+    }
+    #icone{
+    width: 30px; 
+    margin-right: 5px;
+    position: relative;
+    top: 6px;
+    }
+
+    .conteudo {
+        margin-left: 280px;
+        padding: 20px;
+        flex: 1;
+    }
+
+    .footer {
+        margin-left: 250px;
+    background-color: #ffffff; 
+        border-top: 1px solid #e0e0e0;
+        padding: 10px;
+        text-align: center;
+        font-size: small;
+    }
+    aside img{
+        width: 7rem;
+        margin-right: 6rem ;
+    }
+    /* Fim css base */
+    .card {
+                background: white;
+                padding: 15px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+            }
+
+            textarea {
+                width: 100%;
+                margin-top: 10px;
+                height: 60px;
+            }
+
+            button {
+                margin-top: 10px;
+                margin-right: 5px;
+                padding: 5px 10px;
+            }
